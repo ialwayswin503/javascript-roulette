@@ -552,7 +552,7 @@ function win(winningSpin, winValue, betTotal){
 				let nsTxt = document.createElement('span');
 				nsTxt.innerText = ' Win! ';
 				nSpan.append(nsTxt);
-				let nsTxt2Div = document.createElement('div');//ME EDIT
+				let nsTxt2Div = document.createElement('div');//ME EDIT... nSpan = nsTxt2Div not same tho... just another div
 				nsTxt2Div.setAttribute('class', 'nsTxt2Div');
 				let nsTxt2 = document.createElement('span');
 				nsTxt2.innerText = 'My only regret is that I didnt bet more';
