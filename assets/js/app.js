@@ -1,4 +1,5 @@
-let bankValue = 1000;
+let TicketValue = prompt("Amount of Tickets Paid(1-10)");
+let bankValue = TicketValue * 100;
 let currentBet = 0;
 let wager = 5;
 let lastWager = 0;
@@ -19,7 +20,8 @@ let wheel = document.getElementsByClassName('wheel')[0];
 let ballTrack = document.getElementsByClassName('ballTrack')[0];
 
 function resetGame(){
-	bankValue = 1000;
+	TicketValue = prompt("Amount of Tickets Paid(1-10)");
+	bankValue = TicketValue * 100;
 	currentBet = 0;
 	wager = 5;
 	bet = [];
@@ -548,8 +550,11 @@ function win(winningSpin, winValue, betTotal){
 				nsnumber.innerText = winningSpin;
 				nSpan.append(nsnumber);
 				let nsTxt = document.createElement('span');
-				nsTxt.innerText = ' Win';
+				nsTxt.innerText = ' Win!';
 				nSpan.append(nsTxt);
+				let nsTxt2 = document.createElement('span');
+				nsTxt2.innerText = 'My only regret is that I didnt bet more';
+				nSpan.append(nsTxt2);
 				let nsWin = document.createElement('div');
 				nsWin.setAttribute('class', 'nsWin');
 					let nsWinBlock = document.createElement('div');
@@ -564,7 +569,7 @@ function win(winningSpin, winValue, betTotal){
 					nsWin.append(nsWinBlock);
 					nsWinBlock = document.createElement('div');
 					nsWinBlock.setAttribute('class', 'nsWinBlock');
-					nsWinBlock.innerText = 'Payout: ' + (winValue + betTotal);
+					nsWinBlock.innerText = 'Payout(in tickets): ' + ((winValue + betTotal) / 100);
 					nsWin.append(nsWinBlock);
 				nSpan.append(nsWin);
 			notification.append(nSpan);
