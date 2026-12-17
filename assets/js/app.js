@@ -550,11 +550,13 @@ function win(winningSpin, winValue, betTotal){
 				nsnumber.innerText = winningSpin;
 				nSpan.append(nsnumber);
 				let nsTxt = document.createElement('span');
-				nsTxt.innerText = ' Win!';
+				nsTxt.innerText = ' Win! ';
 				nSpan.append(nsTxt);
+				let nsTxt2Div = document.createElement('div');//ME EDIT
+				nsTxt2Div.setAttribute('class', 'nsTxt2Div');
 				let nsTxt2 = document.createElement('span');
 				nsTxt2.innerText = 'My only regret is that I didnt bet more';
-				nSpan.append(nsTxt2);
+				nSpan.append(nsTxt2); // ME EDIT
 				let nsWin = document.createElement('div');
 				nsWin.setAttribute('class', 'nsWin');
 					let nsWinBlock = document.createElement('div');
