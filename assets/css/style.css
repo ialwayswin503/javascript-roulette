@@ -29,34 +29,7 @@ html, body{
 	border: 8px solid #d3b201;
 	border-radius: 12px;
 	transition: 1s;
-	background: repeating-linear-gradient(
-    90deg,
-    red 0%,
-    orange 14%,
-    yellow 28.56%,
-    lime 42%,
-    cyan 57%,
-    blue 71%,
-    violet 85%,
-    red 100%
-  );
-
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  animation: rainbowMove 20s linear infinite;
 }
-@keyframes rainbowMove {
-  from {
-    background-position-x: 0%;
-  }
-  to {
-    background-position-x: -300%;
-  }
-}
-
 
 .nSpan{
 	display: block;
