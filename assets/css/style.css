@@ -78,7 +78,7 @@ html, body{
 	background-color: green;
 	border-radius: 15px;
 	box-shadow: 3px 4px rgb(0 0 0 / 25%);
-	cursor: pointer;
+	cursor: crosshair;
 	transition: .5s;
 }
 
