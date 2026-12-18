@@ -12,84 +12,9 @@
 </head>
 
 <body>
-	 <style>
+	
 		
-    #item {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100px;
-	  height: 100px;
-      /* Set the pivot point (where the cursor "grabs" the image) */
-      transform-origin: 20% 20%; 
-      pointer-events: none;
-      will-change: transform;
-    }
-  </style>
-<img id="item" src='https://codehs.com/uploads/206b99e978cc1ccf63e596ecc271ba86' alt="Dangling object">
-
-  <script>
-    const item = document.getElementById('item');
-
-    // Cursor target position
-    let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    let prevMouseX = mouse.x;
-
-    // Object position & velocity
-    let pos = { x: mouse.x, y: mouse.y };
-    let vel = { x: 0, y: 0 };
-
-    // Pendulum swing angle & angular velocity
-    let angle = 0;
-    let angleVel = 0;
-
-    // Physics tuning (tweak these for different weights/feels)
-    const stiffness = 0.15;   // How tightly it follows the mouse (0.05 = loose, 0.3 = snappy)
-    const damping = 0.80;     // Air resistance on movement (lower = stops faster)
-    const gravity = 0.015;    // Pulls the item straight down when still
-    const angularDamp = 0.92; // Stops the swinging over time
-    const swingForce = 0.0025;// How wildly it whips around when dragged fast
-
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    function update() {
-      // 1. Calculate horizontal mouse acceleration to whip the object
-      const mouseVelX = mouse.x - prevMouseX;
-      prevMouseX = mouse.x;
-
-      // 2. Spring physics to pull the pivot point toward the mouse
-      const ax = (mouse.x - pos.x) * stiffness;
-      const ay = (mouse.y - pos.y) * stiffness;
-      
-      vel.x = (vel.x + ax) * damping;
-      vel.y = (vel.y + ay) * damping;
-      
-      pos.x += vel.x;
-      pos.y += vel.y;
-
-      // 3. Pendulum physics for hanging & swinging
-      // Gravity pulls angle back toward 0 (hanging straight down)
-      const restoringForce = -gravity * Math.sin(angle);
-      // Mouse movement injects torque into the swing
-      const dragTorque = -mouseVelX * swingForce * Math.cos(angle);
-
-      angleVel = (angleVel + restoringForce + dragTorque) * angularDamp;
-      angle += angleVel;
-
-      // 4. Apply position and rotation (offset by pivot point: 20% of 120px = 24px)
-      const renderX = pos.x - 24;
-      const renderY = pos.y - 24;
-      item.style.transform = `translate(${renderX}px, ${renderY}px) rotate(${angle}rad)`;
-
-      requestAnimationFrame(update);
-    }
-
-    update();
-  </script>
-
+  
 	
 	<script src="./assets/js/app.js"></script>
 </body>
